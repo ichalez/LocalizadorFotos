@@ -1,0 +1,427 @@
+:root {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-color: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    --danger-color: #ef4444;
+
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Blobs */
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 20s infinite ease-in-out;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: #4f46e5;
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: #0ea5e9;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: #c026d3;
+    top: 40%;
+    left: 40%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    33% {
+        transform: translate(30px, -50px);
+    }
+
+    66% {
+        transform: translate(-20px, 20px);
+    }
+}
+
+/* Layout */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    /* Changed from height to min-height */
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Fix lint */
+    -webkit-text-fill-color: transparent;
+}
+
+.app-header p {
+    color: var(--text-muted);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    /* Removed flex: 1 to stop forcing full height */
+    align-items: stretch;
+    /* Stretch to make both columns equal height */
+    /* Align items to start so map doesn't stretch unnecessarily if we want fixed height, OR stretch if we want match. User said "encaje". Let's try stretch (default) but with min-height. */
+}
+
+/* Glass Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Left Panel */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+}
+
+/* Drop Zone */
+.drop-zone {
+    border: 2px dashed var(--glass-border);
+    cursor: pointer;
+    position: relative;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: var(--accent-color);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.drop-content {
+    text-align: center;
+    color: var(--text-muted);
+    transition: opacity 0.3s;
+}
+
+.upload-icon {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 14px;
+}
+
+/* Info Panel */
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.value {
+    font-weight: 600;
+}
+
+/* AI Panel */
+.ai-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.ai-content {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    min-height: 100px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--accent-color);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.primary-btn:hover {
+    background: #7dd3fc;
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Right Panel (Map) */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.map-container {
+    height: 100%;
+    /* Fill the available height from grid stretch */
+    min-height: 500px;
+    /* Ensure it's not too small if left panel is empty */
+    position: relative;
+    padding: 0;
+    /* Map needs to touch edges */
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.map-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 0;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 500px;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    /* Hide non-essential elements */
+    .app-header p,
+    .drop-content,
+    .report-header,
+    .report-content,
+    #download-btn,
+    .background-blobs,
+    .map-placeholder {
+        display: none !important;
+    }
+
+    /* Reset layout for print */
+    body,
+    .app-container {
+        background: #fff !important;
+        color: #000 !important;
+        height: auto !important;
+        display: block !important;
+        padding: 10px !important;
+        margin: 0 !important;
+    }
+
+    .app-header h1 {
+        color: #000 !important;
+        background: none !important;
+        -webkit-text-fill-color: black !important;
+        font-size: 16pt !important;
+        text-align: left !important;
+        margin-bottom: 10px !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 5px;
+    }
+
+    .content-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px !important;
+    }
+
+    /* Left Panel (Info) */
+    .left-panel {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+        overflow: visible !important;
+    }
+
+    .glass-panel {
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Drop zone - show it but clean */
+    .drop-zone {
+        border: 1px solid #ccc !important;
+        background: none !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .preview-image {
+        position: static !important;
+        max-height: 250px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        border-radius: 4px !important;
+        margin: 0 !important;
+        display: block !important;
+    }
+
+    .info-panel {
+        border: 1px solid #ccc !important;
+        padding: 8px !important;
+        border-radius: 4px !important;
+        margin-bottom: 0 !important;
+        font-size: 10pt !important;
+    }
+
+    .info-item {
+        border-bottom-color: #eee !important;
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    .label {
+        color: #666 !important;
+        font-size: 9pt !important;
+    }
+
+    .value {
+        font-size: 10pt !important;
+    }
+
+    /* Map */
+    .right-panel {
+        width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid !important;
+    }
+
+    .map-container {
+        height: 520px !important;
+        border: 1px solid #000 !important;
+    }
+
+    #map {
+        height: 520px !important;
+    }
+
+    /* Force background graphics (for map tiles) */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Hide report panel in print */
+    .report-panel {
+        display: none !important;
+    }
+}
